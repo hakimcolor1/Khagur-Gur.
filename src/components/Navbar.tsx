@@ -1,8 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { LuMenu, LuShoppingBag, LuX } from 'react-icons/lu';
 import { FaWhatsapp } from 'react-icons/fa6';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   navLinks,
   site,
@@ -14,12 +14,12 @@ import { useCart } from './CartProvider';
 import { Logo } from './ui';
 
 export function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { itemCount } = useCart();
 
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 8);
+    const fn = () => setScrolled(window.scrollY > 4);
     fn();
     window.addEventListener('scroll', fn, { passive: true });
     return () => window.removeEventListener('scroll', fn);
@@ -28,88 +28,103 @@ export function Navbar() {
   return (
     <header
       className={[
-        'sticky top-0 z-50 border-b bg-paper/90 backdrop-blur-sm transition-shadow',
-        scrolled ? 'border-line shadow-sm' : 'border-transparent',
+        'sticky top-0 z-50 bg-white transition-shadow',
+        scrolled ? 'shadow-md' : 'border-b border-line',
       ].join(' ')}
     >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6 lg:px-8">
-        <a href="#top" aria-label={site.name}>
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-5">
+        <a href="#top">
           <Logo />
         </a>
 
-        <ul className="hidden items-center gap-6 lg:flex">
-          {navLinks.map((link) => (
-            <li key={link.href}>
+        {/* desktop links */}
+        <ul className="hidden gap-5 lg:flex">
+          {navLinks.map((l) => (
+            <li key={l.href}>
               <a
-                href={link.href}
-                className="text-[14px] text-muted hover:text-ink transition-colors"
+                href={l.href}
+                className="text-[14px] text-muted hover:text-ink"
               >
-                {link.label}
+                {l.label}
               </a>
             </li>
           ))}
         </ul>
 
         <div className="flex items-center gap-2">
+          {/* cart icon */}
           <a
             href="#order"
-            aria-label="অর্ডার"
-            className="relative grid h-10 w-10 place-items-center rounded-full text-ink hover:bg-sand transition-colors"
+            className="relative grid h-9 w-9 place-items-center rounded-full hover:bg-sand text-ink"
           >
             <LuShoppingBag className="h-5 w-5" />
             {itemCount > 0 && (
-              <span className="absolute top-1 right-1 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[10px] font-semibold text-white">
+              <span className="absolute -top-0.5 -right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-0.5 text-[10px] font-bold text-white">
                 {toBanglaDigits(itemCount)}
               </span>
             )}
           </a>
+
+          {/* whatsapp — always visible */}
+          <a
+            href={whatsappLink(whatsappGreeting.order)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden items-center gap-1.5 rounded-md bg-whatsapp px-3 py-2 text-[13px] font-semibold text-white sm:flex"
+          >
+            <FaWhatsapp className="h-4 w-4" /> WhatsApp
+          </a>
+
+          {/* order button */}
           <a
             href="#order"
-            className="hidden rounded-full bg-brand px-5 py-2 text-[14px] font-semibold text-white hover:bg-brand-dark transition-colors sm:block"
+            className="rounded-md bg-brand px-4 py-2 text-[13px] font-semibold text-white hover:bg-brand-dark transition-colors"
           >
             অর্ডার করুন
           </a>
+
+          {/* mobile menu toggle */}
           <button
-            onClick={() => setMenuOpen((o) => !o)}
-            aria-label={menuOpen ? 'মেনু বন্ধ করুন' : 'মেনু খুলুন'}
-            className="grid h-10 w-10 place-items-center rounded-full text-ink hover:bg-sand transition-colors lg:hidden"
+            onClick={() => setOpen((o) => !o)}
+            className="grid h-9 w-9 place-items-center rounded-full hover:bg-sand lg:hidden"
           >
-            {menuOpen ? (
+            {open ? (
               <LuX className="h-5 w-5" />
             ) : (
               <LuMenu className="h-5 w-5" />
             )}
           </button>
         </div>
-      </nav>
+      </div>
 
+      {/* mobile dropdown */}
       <AnimatePresence>
-        {menuOpen && (
+        {open && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-line bg-paper lg:hidden"
+            transition={{ duration: 0.18 }}
+            className="overflow-hidden border-t border-line bg-white lg:hidden"
           >
-            <ul className="px-5 py-2">
-              {navLinks.map((link) => (
-                <li key={link.href}>
+            <ul className="px-4 py-1">
+              {navLinks.map((l) => (
+                <li key={l.href}>
                   <a
-                    href={link.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="block border-b border-line py-3.5 text-[16px] text-ink last:border-0"
+                    href={l.href}
+                    onClick={() => setOpen(false)}
+                    className="block border-b border-line py-3 text-[15px] text-ink last:border-0"
                   >
-                    {link.label}
+                    {l.label}
                   </a>
                 </li>
               ))}
             </ul>
-            <div className="grid grid-cols-2 gap-3 px-5 pb-5">
+            <div className="grid grid-cols-2 gap-2 px-4 py-3">
               <a
                 href="#order"
-                onClick={() => setMenuOpen(false)}
-                className="rounded-full bg-brand py-3 text-center text-[15px] font-semibold text-white"
+                onClick={() => setOpen(false)}
+                className="rounded-md bg-brand py-3 text-center text-[14px] font-semibold text-white"
               >
                 অর্ডার করুন
               </a>
@@ -117,9 +132,9 @@ export function Navbar() {
                 href={whatsappLink(whatsappGreeting.order)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-full border border-line py-3 text-[15px] font-semibold text-ink"
+                className="flex items-center justify-center gap-1.5 rounded-md bg-whatsapp py-3 text-[14px] font-semibold text-white"
               >
-                <FaWhatsapp className="h-5 w-5 text-whatsapp" /> WhatsApp
+                <FaWhatsapp className="h-4 w-4" /> WhatsApp
               </a>
             </div>
           </motion.div>

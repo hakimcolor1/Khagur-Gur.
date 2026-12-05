@@ -1,48 +1,53 @@
 import Image from 'next/image';
-import { Container, Reveal } from './ui';
+import { Reveal } from './ui';
 
 export function Story() {
   return (
-    <section id="story" className="bg-sand py-16 sm:py-20 lg:py-24">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-12">
-          {/* photos — left */}
-          <Reveal className="lg:col-span-5">
-            <div className="grid grid-cols-5 gap-3">
+    <section id="story" className="bg-white py-12 sm:py-16">
+      <div className="mx-auto max-w-6xl px-4 sm:px-5">
+        <div className="mb-8 border-b pb-4 border-line">
+          <h2 className="font-display text-[1.5rem] text-ink sm:text-[1.9rem]">
+            আমাদের গল্প
+          </h2>
+        </div>
+
+        <div className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
+          <Reveal>
+            <div className="grid grid-cols-2 gap-3">
               <div
-                className="col-span-3 relative overflow-hidden rounded-xl"
+                className="relative overflow-hidden rounded-lg"
                 style={{ aspectRatio: '3/4' }}
               >
                 <Image
                   src="/images/pots.jpg"
                   alt="মাটির হাঁড়িতে নতুন গুড়"
                   fill
-                  sizes="40vw"
+                  sizes="30vw"
                   className="object-cover"
                 />
               </div>
-              <div className="col-span-2 flex flex-col gap-3 pt-10">
+              <div className="flex flex-col gap-3">
                 <div
-                  className="relative overflow-hidden rounded-xl"
+                  className="relative overflow-hidden rounded-lg"
                   style={{ aspectRatio: '1/1' }}
                 >
                   <Image
                     src="/images/rosh.png"
                     alt="টাটকা খেজুর রস"
                     fill
-                    sizes="25vw"
+                    sizes="20vw"
                     className="object-cover"
                   />
                 </div>
                 <div
-                  className="relative overflow-hidden rounded-xl"
+                  className="relative overflow-hidden rounded-lg"
                   style={{ aspectRatio: '1/1' }}
                 >
                   <Image
                     src="/images/boiling.jpg"
                     alt="রস জ্বাল দেওয়া হচ্ছে"
                     fill
-                    sizes="25vw"
+                    sizes="20vw"
                     className="object-cover"
                   />
                 </div>
@@ -50,39 +55,51 @@ export function Story() {
             </div>
           </Reveal>
 
-          {/* text — right */}
-          <Reveal delay={0.1} className="lg:col-span-7 lg:pt-4">
-            <p className="text-sm text-muted">আমাদের গল্প</p>
+          <Reveal delay={0.1}>
+            <div className="space-y-4 text-[15px] leading-[1.85] text-muted">
+              <p className="font-display text-[1.2rem] text-ink">
+                শীত এলে গ্রামের গাছিরা বিকেলে গাছ চেঁছে হাঁড়ি বাঁধেন, ভোরে
+                নামান।
+              </p>
+              <p>
+                কিন্তু বাজারে চিনি ও হাইড্রোজ মেশানো গুড়ের ভিড়ে তাঁদের খাঁটি
+                গুড়ের দাম মেলে না।
+              </p>
+              <p>
+                তাই আমরা সরাসরি গাছিদের কাছ থেকে গুড় নিই — জ্বাল দেওয়ার সময়
+                নিজেরা থাকি, তারপর আপনার কাছে পাঠাই। মাঝে কোনো পাইকার নেই।
+              </p>
 
-            <h2
-              className="mt-3 font-display text-ink"
-              style={{
-                fontSize: 'clamp(1.7rem, 3vw, 2.5rem)',
-                lineHeight: '1.2',
-              }}
-            >
-              গ্রামের গাছি থেকে সরাসরি আপনার কাছে
-            </h2>
-
-            <div className="mt-6 space-y-4 text-[16px] leading-[1.9] text-muted">
-              <p>
-                শীত এলে গ্রামের গাছিরা বিকেলে খেজুর গাছ চেঁছে হাঁড়ি বাঁধেন, আর
-                ভোর রাতে সেই হাঁড়ি নামান। কাজটা তাঁরা শিখেছেন বাবা-দাদার কাছ
-                থেকে।
-              </p>
-              <p>
-                কিন্তু বাজারে এখন চিনি আর হাইড্রোজ মেশানো গুড়ের ভিড়ে তাঁদের
-                খাঁটি গুড়ের ন্যায্য দাম মেলে না।
-              </p>
-              <p>
-                তাই আমরা সরাসরি গাছিদের কাছ থেকে গুড় নিই। জ্বাল দেওয়ার সময়
-                নিজেরা উপস্থিত থাকি, তারপর প্যাক করে পাঠিয়ে দিই আপনার ঠিকানায়।
-                মাঝে কোনো পাইকার নেই।
-              </p>
+              <div
+                className="mt-5 rounded-lg border border-line bg-sand p-4"
+                style={{ background: '#fff8f0' }}
+              >
+                <p className="text-[14px] font-semibold text-ink">
+                  কেন আমাদের থেকে নেবেন?
+                </p>
+                <ul className="mt-2 space-y-1.5">
+                  {[
+                    'সরাসরি গাছি থেকে — তাজা ও খাঁটি',
+                    'কোনো মিডলম্যান নেই',
+                    'ক্যাশ অন ডেলিভারি — আগে টাকা নয়',
+                    'পছন্দ না হলে ফেরত দেওয়া যাবে',
+                  ].map((t) => (
+                    <li
+                      key={t}
+                      className="flex items-start gap-2 text-[13px] text-muted"
+                    >
+                      <span className="font-bold" style={{ color: '#1a7a3c' }}>
+                        ✓
+                      </span>{' '}
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </Reveal>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

@@ -1,59 +1,79 @@
 import Image from 'next/image';
 import { processSteps, toBanglaDigits } from '@/lib/data';
-import { Container, Reveal } from './ui';
+import { Reveal } from './ui';
 
 export function Process() {
   return (
     <section
       id="process"
-      className="bg-night py-16 text-paper sm:py-20 lg:py-24"
+      className="py-12 sm:py-16"
+      style={{ background: '#1a0e08' }}
     >
-      <Container>
-        <Reveal>
-          <div className="mb-10 border-t border-white/15 pt-6">
-            <p className="text-sm text-night-muted">তৈরি প্রক্রিয়া</p>
-            <h2
-              className="mt-3 font-display text-paper"
-              style={{ fontSize: 'clamp(1.8rem, 3vw, 2.6rem)' }}
-            >
-              বিকেলে হাঁড়ি বাঁধা থেকে দুপুরে পাটালি
-            </h2>
-          </div>
-        </Reveal>
+      <div className="mx-auto max-w-6xl px-4 sm:px-5">
+        <div
+          className="mb-8 border-b pb-4"
+          style={{ borderColor: '#ffffff20' }}
+        >
+          <h2
+            className="font-display text-[1.5rem] sm:text-[1.9rem]"
+            style={{ color: '#fff' }}
+          >
+            কীভাবে তৈরি হয়
+          </h2>
+          <p className="mt-1 text-[13px]" style={{ color: '#c5b09e' }}>
+            বিকেল থেকে দুপুর — চারটি ধাপ
+          </p>
+        </div>
 
-        <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {processSteps.map((step, i) => (
-            <Reveal as="li" key={step.title} delay={i * 0.06} className="group">
+            <Reveal key={step.title} delay={i * 0.06}>
               <div
-                className="relative overflow-hidden rounded-xl"
-                style={{ aspectRatio: '4/3' }}
+                className="rounded-xl overflow-hidden"
+                style={{ background: '#261508' }}
               >
-                <Image
-                  src={step.image}
-                  alt={step.title}
-                  fill
-                  sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 25vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                />
-              </div>
-              <div className="mt-4 flex items-start gap-3">
-                <span className="font-display text-[2.2rem] leading-none text-night-accent/70 shrink-0">
-                  {toBanglaDigits(i + 1)}
-                </span>
-                <div>
-                  <p className="text-[11px] text-night-muted">{step.time}</p>
-                  <h3 className="mt-0.5 font-display text-[1.15rem] text-paper">
+                <div className="relative" style={{ aspectRatio: '4/3' }}>
+                  <Image
+                    src={step.image}
+                    alt={step.title}
+                    fill
+                    sizes="(max-width:640px) 100vw, 25vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="p-4">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span
+                      className="font-bold text-[1.4rem] leading-none"
+                      style={{ color: '#d9a872' }}
+                    >
+                      {toBanglaDigits(i + 1)}
+                    </span>
+                    <span
+                      className="text-[11px] rounded px-2 py-0.5"
+                      style={{ background: '#1a0e08', color: '#c5b09e' }}
+                    >
+                      {step.time}
+                    </span>
+                  </div>
+                  <h3
+                    className="font-semibold text-[14px]"
+                    style={{ color: '#fff' }}
+                  >
                     {step.title}
                   </h3>
-                  <p className="mt-1.5 text-[13px] leading-[1.75] text-night-muted">
+                  <p
+                    className="mt-1.5 text-[12px] leading-relaxed"
+                    style={{ color: '#c5b09e' }}
+                  >
                     {step.text}
                   </p>
                 </div>
               </div>
             </Reveal>
           ))}
-        </ol>
-      </Container>
+        </div>
+      </div>
     </section>
   );
 }

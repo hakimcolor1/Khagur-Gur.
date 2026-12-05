@@ -1,116 +1,92 @@
 import Image from 'next/image';
 import { benefits, purityTips, toBanglaDigits } from '@/lib/data';
-import { Container, Reveal } from './ui';
+import { Reveal } from './ui';
 
 export function Guide() {
   return (
     <>
-      <PurityGuide />
-      <Benefits />
-    </>
-  );
-}
+      <section id="guide" className="bg-white py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-5">
+          <div className="mb-8 border-b pb-4 border-line">
+            <h2 className="font-display text-[1.5rem] text-ink sm:text-[1.9rem]">
+              খাঁটি গুড় চেনার উপায়
+            </h2>
+            <p className="mt-1 text-[13px] text-muted">
+              কেনার আগে এই ৫টি বিষয় মিলিয়ে নিন
+            </p>
+          </div>
 
-function PurityGuide() {
-  return (
-    <section id="guide" className="py-16 sm:py-20 lg:py-24">
-      <Container>
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-          <Reveal className="lg:col-span-5">
-            <figure className="lg:sticky lg:top-24">
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
+            <Reveal>
               <div
                 className="relative overflow-hidden rounded-xl"
-                style={{ aspectRatio: '4/5' }}
+                style={{ aspectRatio: '4/3' }}
               >
                 <Image
                   src="/images/nolen.png"
-                  alt="নলেন পাটালি"
+                  alt="নলেন পাটালি গুড়"
                   fill
-                  sizes="(max-width:1024px) 100vw, 40vw"
+                  sizes="(max-width:1024px) 100vw, 45vw"
                   className="object-cover"
                 />
               </div>
-              <figcaption className="mt-3 text-[13px] text-muted">
-                খাঁটি পাটালি ভাঙলে ভেতরটা নরম ও দানাদার।
-              </figcaption>
-            </figure>
-          </Reveal>
-
-          <div className="lg:col-span-7">
-            <Reveal>
-              <div className="mb-8 border-t border-line pt-6">
-                <p className="text-sm text-muted">ক্রেতা গাইড</p>
-                <h2
-                  className="mt-3 font-display text-ink"
-                  style={{ fontSize: 'clamp(1.7rem, 3vw, 2.4rem)' }}
-                >
-                  খাঁটি গুড় চিনবেন যেভাবে
-                </h2>
-              </div>
             </Reveal>
 
-            <ol className="divide-y divide-line border-b border-line">
-              {purityTips.map((tip, i) => (
-                <Reveal
-                  as="li"
-                  key={tip.title}
-                  delay={i * 0.04}
-                  className="flex gap-5 py-6"
-                >
-                  <span className="font-display text-[2rem] leading-none text-brand shrink-0 w-8">
-                    {toBanglaDigits(i + 1)}
-                  </span>
-                  <div>
-                    <h3 className="font-semibold text-[1.05rem] text-ink">
-                      {tip.title}
-                    </h3>
-                    <p className="mt-1.5 text-[15px] leading-[1.8] text-muted">
-                      {tip.text}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </ol>
+            <Reveal delay={0.08}>
+              <ol className="space-y-4">
+                {purityTips.map((tip, i) => (
+                  <li
+                    key={tip.title}
+                    className="flex gap-3 border-b border-line pb-4 last:border-0"
+                  >
+                    <span
+                      className="font-bold text-[1.2rem] leading-none shrink-0 w-7"
+                      style={{ color: '#c0392b' }}
+                    >
+                      {toBanglaDigits(i + 1)}
+                    </span>
+                    <div>
+                      <p className="font-semibold text-[14px] text-ink">
+                        {tip.title}
+                      </p>
+                      <p className="mt-0.5 text-[13px] leading-relaxed text-muted">
+                        {tip.text}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
           </div>
         </div>
-      </Container>
-    </section>
-  );
-}
+      </section>
 
-function Benefits() {
-  return (
-    <section className="bg-sand py-16 sm:py-20">
-      <Container>
-        <Reveal>
-          <div className="mb-10 border-t border-line pt-6">
-            <p className="text-sm text-muted">পুষ্টিগুণ</p>
-            <h2
-              className="mt-3 font-display text-ink"
-              style={{ fontSize: 'clamp(1.7rem, 3vw, 2.4rem)' }}
-            >
-              চিনির চেয়ে ভালো, তবে পরিমিত
+      <section className="py-12 sm:py-14" style={{ background: '#fff8f0' }}>
+        <div className="mx-auto max-w-6xl px-4 sm:px-5">
+          <div className="mb-6 border-b pb-4 border-line">
+            <h2 className="font-display text-[1.4rem] text-ink sm:text-[1.7rem]">
+              খেজুর গুড়ের পুষ্টিগুণ
             </h2>
           </div>
-        </Reveal>
 
-        <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {benefits.map((b, i) => (
-            <Reveal key={b.title} delay={(i % 3) * 0.04}>
-              <dt className="font-semibold text-[1rem] text-ink">{b.title}</dt>
-              <dd className="mt-1 text-[14px] leading-[1.75] text-muted">
-                {b.text}
-              </dd>
-            </Reveal>
-          ))}
-        </dl>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {benefits.map((b, i) => (
+              <Reveal key={b.title} delay={(i % 3) * 0.04}>
+                <div className="rounded-lg border border-line bg-white p-4">
+                  <p className="font-semibold text-[14px] text-ink">
+                    {b.title}
+                  </p>
+                  <p className="mt-1 text-[13px] text-muted">{b.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
 
-        <Reveal>
-          <p className="mt-10 text-[13px] text-muted">
-            ডায়াবেটিস থাকলে খাওয়ার আগে চিকিৎসকের পরামর্শ নিন।
+          <p className="mt-6 text-[12px] text-muted">
+            * ডায়াবেটিস থাকলে খাওয়ার আগে ডাক্তারের পরামর্শ নিন।
           </p>
-        </Reveal>
-      </Container>
-    </section>
+        </div>
+      </section>
+    </>
   );
 }
