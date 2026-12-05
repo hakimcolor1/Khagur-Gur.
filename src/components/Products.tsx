@@ -3,33 +3,39 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { formatTaka, products, type Product } from '@/lib/data';
 import { useCart } from './CartProvider';
-import { Reveal } from './ui';
 
 export function Products() {
   return (
     <section
       id="products"
-      className="bg-sand py-10 sm:py-14"
-      style={{ background: '#fff8f0' }}
+      className="py-10 sm:py-14"
+      style={{ background: '#fef9ee' }}
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-5">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div
-          className="mb-8 border-b-2 pb-4"
-          style={{ borderColor: '#c0392b' }}
+          className="mb-7 flex items-end justify-between border-b-2 pb-3"
+          style={{ borderColor: '#b5451b' }}
         >
-          <h2 className="font-display text-[1.6rem] text-ink sm:text-[2rem]">
-            আমাদের পণ্য
-          </h2>
-          <p className="mt-1 text-[14px] text-muted">
-            সাইজ বেছে নিন — ঢাকায় ও সারা বাংলাদেশে ডেলিভারি
-          </p>
+          <div>
+            <h2 className="font-display text-[1.6rem] text-ink sm:text-[2rem]">
+              আমাদের পণ্য
+            </h2>
+            <p className="mt-0.5 text-[13px]" style={{ color: '#6b5a46' }}>
+              সব গুড় এই মৌসুমের · ক্যাশ অন ডেলিভারি
+            </p>
+          </div>
+          <a
+            href="#order"
+            className="hidden rounded-lg px-4 py-2 text-[13px] font-bold text-white sm:block"
+            style={{ background: '#b5451b' }}
+          >
+            অর্ডার ফর্ম →
+          </a>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {products.map((product, i) => (
-            <Reveal key={product.id} delay={i * 0.05}>
-              <ProductCard product={product} />
-            </Reveal>
+        <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
+          {products.map((p, i) => (
+            <ProductCard key={p.id} product={p} index={i} />
           ))}
         </div>
       </div>
@@ -37,14 +43,16 @@ export function Products() {
   );
 }
 
-function ProductCard({ product }: { product: Product }) {
+function ProductCard({ product, index }: { product: Product; index: number }) {
   const [sizeIndex, setSizeIndex] = useState(1);
   const { addItem } = useCart();
   const size = product.sizes[sizeIndex];
 
   return (
-    <article className="overflow-hidden rounded-xl border border-line bg-white shadow-sm">
-      {/* ছবি */}
+    <article
+      className="overflow-hidden rounded-xl border bg-paper shadow-sm"
+      style={{ borderColor: '#e6ddd0' }}
+    >
       <div className="relative" style={{ aspectRatio: '1/1' }}>
         <Image
           src={product.image}
@@ -55,41 +63,51 @@ function ProductCard({ product }: { product: Product }) {
         />
         {product.badge && (
           <span
-            className="absolute top-2 left-2 rounded-md px-2 py-0.5 text-[11px] font-bold text-white"
-            style={{ background: '#c0392b' }}
+            className="absolute top-2 left-2 rounded px-2 py-0.5 text-[11px] font-bold text-white"
+            style={{ background: '#b5451b' }}
           >
             {product.badge}
           </span>
         )}
+        {index === 0 && (
+          <span
+            className="absolute top-2 right-2 rounded px-2 py-0.5 text-[11px] font-bold text-white"
+            style={{ background: '#2d6a4f' }}
+          >
+            🔥 HOT
+          </span>
+        )}
       </div>
 
-      {/* info */}
       <div className="p-3">
-        <h3 className="font-semibold text-[15px] leading-tight text-ink">
+        <h3 className="font-semibold text-[14px] leading-tight text-ink">
           {product.name}
         </h3>
-        <p className="mt-1 text-[12px] leading-relaxed text-muted">
+        <p
+          className="mt-1 text-[11px] leading-snug"
+          style={{ color: '#6b5a46' }}
+        >
           {product.description}
         </p>
 
-        {/* size */}
-        <div className="mt-3 flex gap-1.5">
+        {/* sizes */}
+        <div className="mt-2.5 flex gap-1">
           {product.sizes.map((opt, i) => (
             <button
               key={opt.weight}
               onClick={() => setSizeIndex(i)}
-              className="flex-1 rounded border py-1.5 text-[12px] font-medium transition-colors"
+              className="flex-1 rounded border py-1 text-[11px] font-medium transition-colors"
               style={
                 i === sizeIndex
                   ? {
-                      background: '#1a1a1a',
+                      background: '#1c1208',
                       color: '#fff',
-                      borderColor: '#1a1a1a',
+                      borderColor: '#1c1208',
                     }
                   : {
                       background: '#fff',
-                      color: '#666',
-                      borderColor: '#e8e8e8',
+                      color: '#6b5a46',
+                      borderColor: '#e6ddd0',
                     }
               }
             >
@@ -98,28 +116,29 @@ function ProductCard({ product }: { product: Product }) {
           ))}
         </div>
 
-        {/* price */}
-        <div className="mt-3 flex items-center gap-2">
+        <div className="mt-2.5 flex items-center gap-1.5">
           <span
-            className="font-bold text-[1.3rem]"
-            style={{ color: '#c0392b' }}
+            className="font-bold text-[1.2rem] leading-none"
+            style={{ color: '#b5451b' }}
           >
             {formatTaka(size.price)}
           </span>
           {size.oldPrice && (
-            <span className="text-[12px] text-muted line-through">
+            <span
+              className="text-[11px] line-through"
+              style={{ color: '#6b5a46' }}
+            >
               {formatTaka(size.oldPrice)}
             </span>
           )}
         </div>
 
-        {/* add button */}
         <button
           onClick={() => addItem(product.id, sizeIndex)}
-          className="mt-3 w-full rounded-lg py-2.5 text-[14px] font-bold text-white transition-colors"
-          style={{ background: '#1a7a3c' }}
+          className="mt-2.5 w-full rounded-lg py-2.5 text-[13px] font-bold text-white transition-opacity hover:opacity-90"
+          style={{ background: '#2d6a4f' }}
         >
-          অর্ডারে যোগ করুন
+          + অর্ডারে যোগ করুন
         </button>
       </div>
     </article>

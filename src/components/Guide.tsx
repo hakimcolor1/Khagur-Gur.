@@ -5,18 +5,22 @@ import { Reveal } from './ui';
 export function Guide() {
   return (
     <>
-      <section id="guide" className="bg-white py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-5">
-          <div className="mb-8 border-b pb-4 border-line">
+      {/* purity tips */}
+      <section id="guide" className="bg-paper py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div
+            className="mb-7 border-b-2 pb-3"
+            style={{ borderColor: '#b5451b' }}
+          >
             <h2 className="font-display text-[1.5rem] text-ink sm:text-[1.9rem]">
               খাঁটি গুড় চেনার উপায়
             </h2>
-            <p className="mt-1 text-[13px] text-muted">
-              কেনার আগে এই ৫টি বিষয় মিলিয়ে নিন
+            <p className="mt-0.5 text-[13px]" style={{ color: '#6b5a46' }}>
+              কেনার আগে এই ৫টি বিষয় দেখে নিন
             </p>
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
+          <div className="grid gap-8 lg:grid-cols-[380px_1fr] lg:items-start">
             <Reveal>
               <div
                 className="relative overflow-hidden rounded-xl"
@@ -26,22 +30,22 @@ export function Guide() {
                   src="/images/nolen.png"
                   alt="নলেন পাটালি গুড়"
                   fill
-                  sizes="(max-width:1024px) 100vw, 45vw"
+                  sizes="(max-width:1024px) 100vw, 380px"
                   className="object-cover"
                 />
               </div>
+              <p className="mt-2 text-[12px]" style={{ color: '#6b5a46' }}>
+                খাঁটি পাটালি ভাঙলে ভেতরটা নরম ও দানাদার হয়।
+              </p>
             </Reveal>
 
             <Reveal delay={0.08}>
-              <ol className="space-y-4">
+              <ol className="divide-y" style={{ borderColor: '#e6ddd0' }}>
                 {purityTips.map((tip, i) => (
-                  <li
-                    key={tip.title}
-                    className="flex gap-3 border-b border-line pb-4 last:border-0"
-                  >
+                  <li key={tip.title} className="flex gap-4 py-4">
                     <span
-                      className="font-bold text-[1.2rem] leading-none shrink-0 w-7"
-                      style={{ color: '#c0392b' }}
+                      className="font-display text-[1.5rem] font-bold leading-none shrink-0 w-7"
+                      style={{ color: '#b5451b' }}
                     >
                       {toBanglaDigits(i + 1)}
                     </span>
@@ -49,7 +53,10 @@ export function Guide() {
                       <p className="font-semibold text-[14px] text-ink">
                         {tip.title}
                       </p>
-                      <p className="mt-0.5 text-[13px] leading-relaxed text-muted">
+                      <p
+                        className="mt-0.5 text-[13px] leading-relaxed"
+                        style={{ color: '#6b5a46' }}
+                      >
                         {tip.text}
                       </p>
                     </div>
@@ -61,29 +68,43 @@ export function Guide() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-14" style={{ background: '#fff8f0' }}>
-        <div className="mx-auto max-w-6xl px-4 sm:px-5">
-          <div className="mb-6 border-b pb-4 border-line">
+      {/* benefits */}
+      <section className="py-10 sm:py-14" style={{ background: '#fef9ee' }}>
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div
+            className="mb-6 border-b-2 pb-3"
+            style={{ borderColor: '#2d6a4f' }}
+          >
             <h2 className="font-display text-[1.4rem] text-ink sm:text-[1.7rem]">
               খেজুর গুড়ের পুষ্টিগুণ
             </h2>
+            <p className="mt-0.5 text-[13px]" style={{ color: '#6b5a46' }}>
+              চিনির চেয়ে ভালো — তবে পরিমিত খাওয়াই ভালো
+            </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {benefits.map((b, i) => (
               <Reveal key={b.title} delay={(i % 3) * 0.04}>
-                <div className="rounded-lg border border-line bg-white p-4">
+                <div
+                  className="rounded-lg border bg-paper p-4"
+                  style={{ borderColor: '#e6ddd0' }}
+                >
                   <p className="font-semibold text-[14px] text-ink">
                     {b.title}
                   </p>
-                  <p className="mt-1 text-[13px] text-muted">{b.text}</p>
+                  <p
+                    className="mt-1 text-[13px] leading-relaxed"
+                    style={{ color: '#6b5a46' }}
+                  >
+                    {b.text}
+                  </p>
                 </div>
               </Reveal>
             ))}
           </div>
-
-          <p className="mt-6 text-[12px] text-muted">
-            * ডায়াবেটিস থাকলে খাওয়ার আগে ডাক্তারের পরামর্শ নিন।
+          <p className="mt-5 text-[12px]" style={{ color: '#6b5a46' }}>
+            * ডায়াবেটিস থাকলে ডাক্তারের পরামর্শ নিন।
           </p>
         </div>
       </section>

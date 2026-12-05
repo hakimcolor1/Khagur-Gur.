@@ -1,21 +1,22 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-paper: #ffffff;
-  --color-sand: #fff8f0;
-  --color-ink: #1a1a1a;
-  --color-muted: #666666;
-  --color-line: #e8e8e8;
-  --color-brand: #c0392b;
-  --color-brand-dark: #a93226;
-  --color-brand-soft: #fdf0ef;
-  --color-green: #1a7a3c;
-  --color-green-dark: #145f2e;
-  --color-night: #1a0e08;
-  --color-night-soft: #261508;
-  --color-night-muted: #c5b09e;
-  --color-night-accent: #d9a872;
-  --color-leaf: #1a7a3c;
+  --color-paper: #fffdf7;
+  --color-sand: #fef9ee;
+  --color-ink: #1c1208;
+  --color-muted: #6b5a46;
+  --color-line: #e6ddd0;
+  --color-brand: #b5451b;
+  --color-brand-dark: #8f3614;
+  --color-brand-soft: #fdf0eb;
+  --color-green: #2d6a4f;
+  --color-green-dark: #1e4d38;
+  --color-mustard: #d4a017;
+  --color-night: #160e06;
+  --color-night-soft: #221508;
+  --color-night-muted: #bfaa94;
+  --color-night-accent: #d9a865;
+  --color-leaf: #2d6a4f;
   --color-whatsapp: #25d366;
   --font-display: var(--font-tiro), var(--font-hind), serif;
   --font-sans: var(--font-hind), system-ui, sans-serif;
@@ -23,12 +24,12 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 60px;
+  scroll-padding-top: 56px;
   -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: #fff;
+  background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
   overflow-x: hidden;
@@ -46,19 +47,17 @@ select {
 button:disabled {
   cursor: not-allowed;
 }
-
 ::selection {
   background: var(--color-brand);
   color: #fff;
 }
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 }
 
-/* SweetAlert2 */
+/* ── SweetAlert2 ── */
 .swal2-popup {
   font-family: var(--font-sans) !important;
   border-radius: 12px !important;
@@ -119,13 +118,13 @@ button:disabled {
   background-color: var(--color-green) !important;
 }
 .swal2-icon.swal2-success .swal2-success-ring {
-  border-color: rgb(26 122 60 / 0.3) !important;
+  border-color: rgb(45 106 79/0.3) !important;
 }
 .swal2-timer-progress-bar {
-  background: var(--color-green) !important;
+  background: var(--color-brand) !important;
 }
 
-/* order */
+/* ── order popup ── */
 .order-summary {
   width: 100%;
   font-size: 15px;

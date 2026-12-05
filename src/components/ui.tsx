@@ -17,10 +17,10 @@ export function Reveal({
   return (
     <Tag
       className={className}
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </Tag>
@@ -43,21 +43,13 @@ export function SectionTitle({
   return (
     <Reveal
       className={[
-        'mb-8 border-b pb-4',
-        dark ? 'border-white/15' : 'border-line',
+        'mb-7 border-b-2 pb-3',
+        dark ? 'border-white/20' : 'border-brand',
       ].join(' ')}
     >
-      <p
-        className={[
-          'text-[12px] font-semibold uppercase tracking-widest',
-          dark ? 'text-night-muted' : 'text-muted',
-        ].join(' ')}
-      >
-        {label}
-      </p>
       <h2
         className={[
-          'mt-2 font-display text-[1.5rem] sm:text-[1.9rem]',
+          'font-display text-[1.5rem] sm:text-[1.9rem]',
           dark ? 'text-white' : 'text-ink',
         ].join(' ')}
       >
@@ -66,7 +58,7 @@ export function SectionTitle({
       {subtitle && (
         <p
           className={[
-            'mt-1.5 text-[14px]',
+            'mt-1 text-[13px]',
             dark ? 'text-night-muted' : 'text-muted',
           ].join(' ')}
         >
@@ -92,16 +84,6 @@ export function SectionLabel({
         ' '
       )}
     >
-      {number && (
-        <span
-          className={[
-            'font-bold mr-1',
-            dark ? 'text-night-accent' : 'text-brand',
-          ].join(' ')}
-        >
-          {number}
-        </span>
-      )}
       {children}
     </p>
   );
@@ -116,7 +98,7 @@ export function Container({
 }) {
   return (
     <div
-      className={['mx-auto w-full max-w-6xl px-4 sm:px-5', className].join(' ')}
+      className={['mx-auto w-full max-w-6xl px-4 sm:px-6', className].join(' ')}
     >
       {children}
     </div>
@@ -131,19 +113,19 @@ export function Logo({
   light?: boolean;
 }) {
   return (
-    <span className={['flex items-center gap-2', className].join(' ')}>
+    <span className={['flex items-center gap-2.5', className].join(' ')}>
       <span
         className={[
-          'grid h-8 w-8 place-items-center rounded-lg text-sm font-bold',
-          light ? 'bg-white text-night' : 'bg-brand text-white',
+          'flex h-9 w-9 items-center justify-center rounded-lg font-display text-[1.1rem] font-bold',
+          light ? 'bg-paper text-night' : 'bg-brand text-white',
         ].join(' ')}
       >
-        গু
+        র
       </span>
-      <span>
+      <div className="leading-none">
         <span
           className={[
-            'block font-display text-[1.2rem] leading-none',
+            'block font-display text-[1.2rem]',
             light ? 'text-white' : 'text-ink',
           ].join(' ')}
         >
@@ -151,13 +133,13 @@ export function Logo({
         </span>
         <span
           className={[
-            'text-[9px] tracking-wider uppercase',
+            'block text-[9px] tracking-widest uppercase',
             light ? 'text-night-muted' : 'text-muted',
           ].join(' ')}
         >
           {site.nameEn}
         </span>
-      </span>
+      </div>
     </span>
   );
 }

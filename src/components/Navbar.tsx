@@ -11,7 +11,6 @@ import {
   whatsappLink,
 } from '@/lib/data';
 import { useCart } from './CartProvider';
-import { Logo } from './ui';
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -28,17 +27,31 @@ export function Navbar() {
   return (
     <header
       className={[
-        'sticky top-0 z-50 bg-white transition-shadow',
+        'sticky top-0 z-50 bg-paper transition-shadow',
         scrolled ? 'shadow-md' : 'border-b border-line',
       ].join(' ')}
     >
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-5">
-        <a href="#top">
-          <Logo />
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+        {/* logo */}
+        <a href="#top" className="flex items-center gap-2.5">
+          <span
+            className="flex h-9 w-9 items-center justify-center rounded-lg font-display text-[1.1rem] font-bold text-white"
+            style={{ background: '#b5451b' }}
+          >
+            র
+          </span>
+          <div className="leading-none">
+            <span className="block font-display text-[1.25rem] text-ink">
+              {site.name}
+            </span>
+            <span className="block text-[9px] tracking-widest text-muted uppercase">
+              {site.nameEn}
+            </span>
+          </div>
         </a>
 
-        {/* desktop links */}
-        <ul className="hidden gap-5 lg:flex">
+        {/* desktop nav */}
+        <ul className="hidden gap-6 lg:flex">
           {navLinks.map((l) => (
             <li key={l.href}>
               <a
@@ -52,7 +65,6 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          {/* cart icon */}
           <a
             href="#order"
             className="relative grid h-9 w-9 place-items-center rounded-full hover:bg-sand text-ink"
@@ -64,26 +76,22 @@ export function Navbar() {
               </span>
             )}
           </a>
-
-          {/* whatsapp — always visible */}
           <a
             href={whatsappLink(whatsappGreeting.order)}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-1.5 rounded-md bg-whatsapp px-3 py-2 text-[13px] font-semibold text-white sm:flex"
+            className="hidden items-center gap-1.5 rounded-lg px-3 py-2 text-[13px] font-bold text-white sm:flex"
+            style={{ background: '#25d366' }}
           >
             <FaWhatsapp className="h-4 w-4" /> WhatsApp
           </a>
-
-          {/* order button */}
           <a
             href="#order"
-            className="rounded-md bg-brand px-4 py-2 text-[13px] font-semibold text-white hover:bg-brand-dark transition-colors"
+            className="rounded-lg px-4 py-2 text-[13px] font-bold text-white"
+            style={{ background: '#b5451b' }}
           >
             অর্ডার করুন
           </a>
-
-          {/* mobile menu toggle */}
           <button
             onClick={() => setOpen((o) => !o)}
             className="grid h-9 w-9 place-items-center rounded-full hover:bg-sand lg:hidden"
@@ -97,7 +105,6 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* mobile dropdown */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -105,7 +112,7 @@ export function Navbar() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.18 }}
-            className="overflow-hidden border-t border-line bg-white lg:hidden"
+            className="overflow-hidden border-t border-line bg-paper lg:hidden"
           >
             <ul className="px-4 py-1">
               {navLinks.map((l) => (
@@ -124,7 +131,8 @@ export function Navbar() {
               <a
                 href="#order"
                 onClick={() => setOpen(false)}
-                className="rounded-md bg-brand py-3 text-center text-[14px] font-semibold text-white"
+                className="rounded-lg py-3 text-center text-[14px] font-bold text-white"
+                style={{ background: '#b5451b' }}
               >
                 অর্ডার করুন
               </a>
@@ -132,7 +140,8 @@ export function Navbar() {
                 href={whatsappLink(whatsappGreeting.order)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1.5 rounded-md bg-whatsapp py-3 text-[14px] font-semibold text-white"
+                className="flex items-center justify-center gap-1.5 rounded-lg py-3 text-[14px] font-bold text-white"
+                style={{ background: '#25d366' }}
               >
                 <FaWhatsapp className="h-4 w-4" /> WhatsApp
               </a>

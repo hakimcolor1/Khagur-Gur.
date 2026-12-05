@@ -4,15 +4,15 @@ import { navLinks, site, whatsappGreeting, whatsappLink } from '@/lib/data';
 
 export function Footer() {
   return (
-    <footer style={{ background: '#1a0e08', color: '#c5b09e' }}>
-      {/* order reminder */}
+    <footer style={{ background: '#160e06', color: '#bfaa94' }}>
+      {/* CTA strip */}
       <div className="border-b" style={{ borderColor: '#ffffff15' }}>
-        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-5">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p
-                className="font-display text-[1.3rem] sm:text-[1.6rem]"
-                style={{ color: '#fff' }}
+                className="font-display text-[1.4rem] sm:text-[1.7rem]"
+                style={{ color: '#fffdf7' }}
               >
                 মৌসুম শেষ হওয়ার আগে অর্ডার করুন
               </p>
@@ -23,8 +23,8 @@ export function Footer() {
             <div className="flex shrink-0 flex-wrap gap-3">
               <a
                 href="#order"
-                className="rounded-lg px-5 py-2.5 text-[14px] font-bold text-white"
-                style={{ background: '#c0392b' }}
+                className="rounded-lg px-6 py-3 text-[14px] font-bold text-white"
+                style={{ background: '#b5451b' }}
               >
                 অর্ডার করুন
               </a>
@@ -32,7 +32,7 @@ export function Footer() {
                 href={whatsappLink(whatsappGreeting.order)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-lg px-5 py-2.5 text-[14px] font-bold text-white"
+                className="flex items-center gap-2 rounded-lg px-6 py-3 text-[14px] font-bold text-white"
                 style={{ background: '#25d366' }}
               >
                 <FaWhatsapp className="h-4 w-4" /> WhatsApp
@@ -42,23 +42,49 @@ export function Footer() {
         </div>
       </div>
 
-      {/* links */}
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-5">
+      {/* main links */}
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="font-display text-[1.2rem]" style={{ color: '#fff' }}>
+            <p
+              className="font-display text-[1.3rem]"
+              style={{ color: '#fffdf7' }}
+            >
               {site.name}
             </p>
             <p className="mt-2 text-[13px] leading-relaxed">
-              গ্রামের গাছিদের কাছ থেকে সরাসরি খাঁটি খেজুর গুড়। সারা বাংলাদেশে
-              ক্যাশ অন ডেলিভারি।
+              গ্রামের গাছিদের কাছ থেকে সরাসরি খাঁটি খেজুর গুড়।
+              <br />
+              সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।
             </p>
+            <div className="mt-4 flex gap-2">
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="grid h-9 w-9 place-items-center rounded-lg border transition-colors hover:bg-white/10"
+                style={{ borderColor: '#ffffff20' }}
+                aria-label="WhatsApp"
+              >
+                <FaWhatsapp className="h-4 w-4" />
+              </a>
+              <a
+                href={site.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="grid h-9 w-9 place-items-center rounded-lg border transition-colors hover:bg-white/10"
+                style={{ borderColor: '#ffffff20' }}
+                aria-label="Instagram"
+              >
+                <FaInstagram className="h-4 w-4" />
+              </a>
+            </div>
           </div>
 
           <div>
             <p
-              className="mb-3 text-[12px] font-semibold uppercase tracking-widest"
-              style={{ color: '#ffffff60' }}
+              className="mb-3 text-[11px] font-bold uppercase tracking-widest"
+              style={{ color: '#ffffff50' }}
             >
               পেজ
             </p>
@@ -78,8 +104,8 @@ export function Footer() {
 
           <div>
             <p
-              className="mb-3 text-[12px] font-semibold uppercase tracking-widest"
-              style={{ color: '#ffffff60' }}
+              className="mb-3 text-[11px] font-bold uppercase tracking-widest"
+              style={{ color: '#ffffff50' }}
             >
               যোগাযোগ
             </p>
@@ -116,39 +142,29 @@ export function Footer() {
 
           <div>
             <p
-              className="mb-3 text-[12px] font-semibold uppercase tracking-widest"
-              style={{ color: '#ffffff60' }}
+              className="mb-3 text-[11px] font-bold uppercase tracking-widest"
+              style={{ color: '#ffffff50' }}
             >
-              সোশ্যাল
+              ডেলিভারি
             </p>
-            <div className="flex gap-2">
-              <a
-                href={whatsappLink()}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                className="grid h-9 w-9 place-items-center rounded-lg border transition-colors hover:bg-white/10"
-                style={{ borderColor: '#ffffff20' }}
-              >
-                <FaWhatsapp className="h-4 w-4" />
-              </a>
-              <a
-                href={site.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="grid h-9 w-9 place-items-center rounded-lg border transition-colors hover:bg-white/10"
-                style={{ borderColor: '#ffffff20' }}
-              >
-                <FaInstagram className="h-4 w-4" />
-              </a>
-            </div>
+            <ul className="space-y-2 text-[13px]">
+              <li>
+                🏙️ ঢাকার ভেতরে — ৳{site.delivery.inside.charge},{' '}
+                {site.delivery.inside.time}
+              </li>
+              <li>
+                🚚 ঢাকার বাইরে — ৳{site.delivery.outside.charge},{' '}
+                {site.delivery.outside.time}
+              </li>
+              <li>✅ ক্যাশ অন ডেলিভারি</li>
+              <li>↩️ পছন্দ না হলে ফেরত</li>
+            </ul>
           </div>
         </div>
       </div>
 
       <div className="border-t" style={{ borderColor: '#ffffff10' }}>
-        <div className="mx-auto max-w-6xl px-4 py-4 sm:px-5 flex flex-col items-center justify-between gap-1 text-[12px] sm:flex-row">
+        <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 flex flex-col items-center justify-between gap-1 text-[12px] sm:flex-row">
           <p>© ২০২৬ {site.name} · সর্বস্বত্ব সংরক্ষিত</p>
           <p>
             Designed &amp; Developed by{' '}
@@ -156,8 +172,8 @@ export function Footer() {
               href={site.portfolio}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold hover:text-white"
-              style={{ color: '#d9a872' }}
+              className="font-bold hover:text-white"
+              style={{ color: '#d9a865' }}
             >
               Hakim Color
             </a>
